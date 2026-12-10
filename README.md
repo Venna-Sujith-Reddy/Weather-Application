@@ -1,70 +1,40 @@
-# Getting Started with Create React App
+# Weather Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React weather app: search for a city (autocomplete via the GeoDB Cities API), then see current conditions and a
+forecast from OpenWeatherMap. The app also includes a couple of small public-API widgets (cat facts, age prediction),
+a navbar with About and Login pages, and Material UI components.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-61dafb) ![MUI](https://img.shields.io/badge/MUI-5-blue)
 
-In the project directory, you can run:
+## Run locally
 
-### `npm start`
+```bash
+cd weatherapp
+npm install
+cp .env.example .env.local   # add your own keys (free tiers are enough)
+npm start                    # http://localhost:3000
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Variable | Where to get it |
+|---|---|
+| `REACT_APP_OPENWEATHER_API_KEY` | https://openweathermap.org/api |
+| `REACT_APP_RAPIDAPI_KEY` | https://rapidapi.com/wirefreethought/api/geodb-cities |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Keys are read from environment variables and are not stored in the repo.
 
-### `npm test`
+## Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+weatherapp/src/
+  api.js                     API URLs and env-based credentials
+  components/Weather.js      fetches current weather + forecast for the selected city
+  components/search/         city search with async autocomplete
+  components/current-weather/
+  components/NavBar/         navbar, About, Login pages
+  components/{CatFact,PredictAge}.js
+```
 
-### `npm run build`
+## Note on credentials
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Earlier commits of this repository contained API keys. They now live in environment variables, and the old keys
+should be considered compromised and rotated.
